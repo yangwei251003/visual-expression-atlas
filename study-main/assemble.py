@@ -218,14 +218,18 @@ EXTRA = '''
 </style>
 '''
 out=ROOT/'视觉与专业术语图鉴.html'
-html=(ROOT/'study-shell'/'shell.html').read_text(encoding='utf-8-sig')
+def strip_note(source):
+    import re
+    return re.sub(r'<!-- source-note -->.*?<!-- /source-note -->','',source,flags=re.S)
+
+html=strip_note((ROOT/'study-shell'/'shell.html').read_text(encoding='utf-8-sig'))
 replacements={'PROFILE':PROFILE, 'CARDS':'\n'.join(render_card(c,i) for i,c in enumerate(cards,1)), 'ROUTE':ROUTE, 'TOTAL':str(len(cards))}
 for key,val in replacements.items():
     marker=f'<!--{key}-->'
     assert html.count(marker)>=1, marker
     html=html.replace(marker,val)
 html=html.replace('</head>',EXTRA+'</head>')
-enhancements=''.join((ROOT/'study-main'/file).read_text(encoding='utf-8-sig') for file in ('demos.html','figure-zoom.html'))
+enhancements=''.join(strip_note((ROOT/'study-main'/file).read_text(encoding='utf-8-sig')) for file in ('demos.html','figure-zoom.html'))
 import re
 styles=''.join(re.findall(r'<style>.*?</style>',enhancements,flags=re.S))
 html=html.replace('</head>',styles+'</head>')

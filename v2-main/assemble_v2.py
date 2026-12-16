@@ -221,7 +221,11 @@ def source_section():
 
 PROFILE='''<div class="version-summary"><p><strong>第二版 · 2026.11.20</strong> 先练网页交互动效，再练剪接、运镜和美术判断。可控演示共用时间轴，原创视频可暂停到关键剪点，ImageGen 样张按同一主题比较视觉变量。</p></div><details><summary>为什么这些领域值得你优先学</summary>'''+old_scope['PROFILE']+'</details>'
 ROUTE='''<ol><li><strong>网页动效（35 分钟）。</strong> 先比较 <a href="#term-scroll">滚动驱动</a>、<a href="#term-mask-vs-fade">揭示与淡入</a>、<a href="#term-spring-vs-easeout">弹簧和缓出</a>。从 0%、50%、100% 拖到任意位置观察。接着按 <a href="#source-practice">原片时间码</a>复现其中一段。</li><li><strong>视频与镜头（30 分钟）。</strong> 用耳机听 <a href="#term-jcut">J/L 剪接</a>，逐点暂停 <a href="#term-match-action">动作匹配和跳切</a>，比较 <a href="#term-dolly-zoom-comparison">推镜与变焦</a>。给同一小故事分别作两个版本。</li><li><strong>美术与设计（35 分钟）。</strong> 从 <a href="#term-art-media">四种画风</a>、<a href="#term-light-style">光线和明暗</a>、<a href="#term-palette-harmony">色彩关系</a>、<a href="#term-composition-balance">构图</a>入手，为同一个真实作品做至少三种对照并复述差别。</li><li><strong>工程和知识表达（30 分钟）。</strong> 选真实虚拟工位练定位状态、条件、输出和报警。用 <a href="#term-signaling">视觉提示</a> 和 <a href="#term-chart">选图原则</a> 将观察结果讲清楚。</li></ol><p class="source-method">将同一段素材做可控的 A/B 比较。每次只改一个变量，记录第一眼看到什么、它叫什么、何时有用、怎么验收。这样还可以用于下次向 AI 描述需求。</p>'''
-html=(ROOT/'study-shell'/'shell.html').read_text(encoding='utf-8-sig')
+def strip_note(source):
+    import re
+    return re.sub(r'<!-- source-note -->.*?<!-- /source-note -->','',source,flags=re.S)
+
+html=strip_note((ROOT/'study-shell'/'shell.html').read_text(encoding='utf-8-sig'))
 for tag,val in [('PROFILE',PROFILE),('CARDS','\n'.join(display(c,i) for i,c in enumerate(cards,1))),('ROUTE',ROUTE),('TOTAL',str(len(cards)))]:
     html=html.replace('<!--'+tag+'-->',val)
 html=html.replace('<button type="button" class="filter" data-filter="story" aria-pressed="false">镜头与视觉表达</button>','<button type="button" class="filter" data-filter="story" aria-pressed="false">剪辑与镜头</button><button type="button" class="filter" data-filter="art" aria-pressed="false">美术与美学</button>')
@@ -304,7 +308,7 @@ CSS="""
 @media print {.media-filter,.video-marks,.video-mark{display:none!important}.source-lessons{display:block}.source-lesson{break-inside:avoid;margin:.5em 0}.study-video video{max-height:150pt}}
 </style>
 """
-zoom=(ROOT/'study-main'/'figure-zoom.html').read_text(encoding='utf-8-sig')
+zoom=strip_note((ROOT/'study-main'/'figure-zoom.html').read_text(encoding='utf-8-sig'))
 styles=re.findall(r'<style>.*?</style>',zoom,flags=re.S)
 body_zoom=re.sub(r'<style>.*?</style>','',zoom,flags=re.S)
 css_sources=''.join('<style>'+file.read_text(encoding='utf-8-sig')+'</style>' for file in [ROOT/'v2-web'/'demo.css',HERE/'labs.css'])
