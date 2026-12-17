@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import subprocess
 import sys
-from practice import MAP, KEYS, extra, enhance
+from practice import TARGETS, extra, enhance
 
 ROOT = Path(__file__).resolve().parent
 
@@ -14,22 +14,20 @@ def stamp(seconds):
 
 def render_notes(groups):
     chunks = []
-    assert len(groups) == len(MAP)
-    for group, codes in zip(groups, MAP):
-        codes = codes.replace(' ', '')
-        assert sum(len(s['notes']) for s in group['sections']) == len(codes), codes
-        mapping = iter(codes)
+    terms = [n["term"] for group in groups for section in group["sections"] for n in section["notes"]]
+    assert len(set(terms)) == len(terms) and set(terms) == set(TARGETS)
+    for group in groups:
         title, author, link, lesson = (escape(group[k], quote=True) for k in ("title", "author", "url", "lesson"))
         chunks.append(f'<section><h2>{title}</h2><p>{author} · <a href="{link}">原视频</a></p><p>{lesson}</p>')
         for section in group["sections"]:
             chunks.append(f'<h3>{escape(section["title"])}</h3>')
             for note in section["notes"]:
                 topic, term, seen, use, exercise = (escape(note[k]) for k in ("term","english","observation","use","exercise"))
-                key, goal = KEYS[next(mapping)]
+                key, goal = TARGETS[note["term"]]
                 interval = stamp(note["start"]) + "–" + stamp(note["end"])
                 chunks.append(f'<article><h4>{topic} <small>{term}</small></h4><p class="time">{interval}</p>'
                               f'<p>{seen}</p><p>{use}</p>'
-                              f'<div class="brief"><p data-brief>练习「{topic}」 · {interval}<br>{exercise}<br>完成标准（对照练习）：{goal}</p>'
+                              f'<div class="brief"><p data-brief>练习「{topic}」 · {interval}<br>{exercise}<br>完成标准：{goal}</p>'
                               f'<button data-take>复制练习</button>　<a href="./index.html#term-{key}">打开相关对照 →</a></div></article>')
         chunks.append('</section>')
     return "".join(chunks)
@@ -42,7 +40,7 @@ def main():
         raise ValueError("Source-learning navigation anchor was not found")
     html=html.replace(anchor, '<a class="secondary" href="#blind">描述盲测</a><a class="secondary" href="./learning-notes.html">原片观察与练习</a>'+anchor, 1)
     html = enhance(html)
-    for key, _ in KEYS.values():
+    for key, _ in TARGETS.values():
         assert f'id="term-{key}"' in html
     if "--preview" in sys.argv:
         card = html[html.index('<article id="term-easing"'):]
