@@ -1,0 +1,14 @@
+#blind{background:#f8f8ed;color:#123932;padding:clamp(14px,3vw,34px);border-radius:18px;margin:30px auto;scroll-margin-top:72px}
+#blind .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+#blind fieldset{min-width:0;padding:12px;border:1px solid #a6bbb3;border-radius:10px}
+#blind legend{font-weight:700}#blind .parts label{display:block;padding:9px 4px;cursor:pointer;line-height:1.6}
+#blind .parts label:has(:checked){background:#d7eadd}
+#blind input{accent-color:#006350}
+#blind form button,#blind [data-take],.brief button{border:0;background:#155b50;color:white;padding:11px 17px;cursor:pointer;border-radius:7px;font:inherit}
+#blind button.nextcase{background:#dce8de;color:#173b32}
+#blind [hidden],#blind .live-num,#blind .live-caption{display:none!important}
+#blind a,.brief a{color:#07534c;text-decoration:underline}
+#blind .solution,.brief{padding:14px;background:#e9f1e5;border-radius:8px;margin-top:10px}
+#blind .study-live{margin:10px auto;max-width:800px}
+#blind .study-live button:focus-visible{outline:3px solid #fa0}
+@media(max-width:740px){#blind .parts{grid-template-columns:1fr}}

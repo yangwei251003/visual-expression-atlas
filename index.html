@@ -400,6 +400,20 @@ dialog button { min-height: 43px; padding-inline: .7rem; }
 .hotspot-model .cube-face span{display:grid;place-items:center;width:25px;height:25px;color:#173332;background:#68e2bd;border:2px solid #effffc;border-radius:50%;box-shadow:0 0 9px #68e2bd;font-weight:750;backface-visibility:hidden}
 .hotspot-fixed{position:relative}.hotspot-fixed::after{content:"1";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:25px;height:25px;color:#583900;background:#ffd07c;border-radius:50%;z-index:5;border:2px solid #fff3d4;font-weight:750}
 @media(max-width:380px){.live-pane{padding:8px}.live-focus{height:115px}.type-card .type-head{font-size:19px}.type-card{padding:8px}.study-static-ui,.study-live{padding:8px}}
+</style><style>#blind{background:#f8f8ed;color:#123932;padding:clamp(14px,3vw,34px);border-radius:18px;margin:30px auto;scroll-margin-top:72px}
+#blind .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+#blind fieldset{min-width:0;padding:12px;border:1px solid #a6bbb3;border-radius:10px}
+#blind legend{font-weight:700}#blind .parts label{display:block;padding:9px 4px;cursor:pointer;line-height:1.6}
+#blind .parts label:has(:checked){background:#d7eadd}
+#blind input{accent-color:#006350}
+#blind form button,#blind [data-take],.brief button{border:0;background:#155b50;color:white;padding:11px 17px;cursor:pointer;border-radius:7px;font:inherit}
+#blind button.nextcase{background:#dce8de;color:#173b32}
+#blind [hidden],#blind .live-num,#blind .live-caption{display:none!important}
+#blind a,.brief a{color:#07534c;text-decoration:underline}
+#blind .solution,.brief{padding:14px;background:#e9f1e5;border-radius:8px;margin-top:10px}
+#blind .study-live{margin:10px auto;max-width:800px}
+#blind .study-live button:focus-visible{outline:3px solid #fa0}
+@media(max-width:740px){#blind .parts{grid-template-columns:1fr}}
 </style></head>
 <body id="top">
 <a class="skip" href="#catalog">跳到术语卡</a>
@@ -418,7 +432,7 @@ dialog button { min-height: 43px; padding-inline: .7rem; }
         <p class="hero__summary">先看见效果，再叫出名字，最后描述给 AI。每张卡都把一个术语对应到可观察的现象和具体用途。</p>
         <div class="hero__actions">
           <a class="primary" href="#catalog">打开术语图鉴</a>
-          <a class="secondary" href="./learning-notes.html">原片观察与练习</a><a class="secondary" href="#source-practice">原片跟练</a><a class="secondary" href="#practice">按路线练习</a>
+          <a class="secondary" href="#blind">描述盲测</a><a class="secondary" href="./learning-notes.html">原片观察与练习</a><a class="secondary" href="#source-practice">原片跟练</a><a class="secondary" href="#practice">按路线练习</a>
         </div>
       </div>
       <figure class="hero__visual">
@@ -443,7 +457,14 @@ dialog button { min-height: 43px; padding-inline: .7rem; }
 <li><strong>软件能力背景。</strong> 剪映、Photoshop、Blender、OBS、KiCad 等可用。仅凭安装项无法推断使用频率。</li>
 </ul></details>
 </details></aside>
-    <section class="section" id="catalog" aria-labelledby="catalog-title">
+    <article class="section" id="blind" aria-labelledby="blindTitle">
+<small>OBSERVE　/　描述盲测</small>
+<h2 id="blindTitle">先看变化，再说术语</h2>
+<p>播放对照，或拖动滑杆来回看。每组只描述指定的一侧。</p>
+<h3 class="counter" tabindex="-1"></h3><div class="scope"></div>
+<form><div class="parts"></div><button>核对描述</button> <button type="button" class="nextcase">换一组 →</button></form>
+<p role="status"></p><div class="solution" hidden><p data-brief></p><button data-take>复制描述</button>　<a href="#catalog">揭晓术语并对照 →</a></div></article>
+<section class="section" id="catalog" aria-labelledby="catalog-title">
       <div class="section-heading">
         <h2 id="catalog-title">术语图鉴</h2>
         <p>共 <span id="declared-total">33</span> 张术语卡</p>
@@ -1700,5 +1721,71 @@ dialog button { min-height: 43px; padding-inline: .7rem; }
   document.addEventListener('play',event=>{if(event.target.tagName==='VIDEO')document.querySelectorAll('video').forEach(v=>{if(v!==event.target)v.pause()})},true);
 })();
 </script>
-</body>
+<script>(() => {
+ const root=document.getElementById('blind')
+ const tasks=[
+ ['easing','easing','右侧圆点','两边同时从起点出发','右边晚一拍出发','右侧先快后慢，半程已走约 88%','两边始终等速','两边同时抵达终点','右侧越过终点再回弹'],
+ ['focus','rack-focus','左侧场景','从近处 A 清晰时开始','从全景模糊时开始','A 逐渐模糊，B 逐渐清晰','所有景物一起变清晰','远处 B 清晰，A 虚化','前后景同样清晰'],
+ ['scroll','scroll','左侧进度','模拟滚动位置增加时','仅在越过阈值后','位置停留时左侧也停在 60%','停留时继续走满','回退后左侧降至 25%','回退后保持 100%'],
+ ['hotspot','hotspot','左侧编号','带编号的面开始旋转时','当编号移出模型时','编号跟随表面透视变化','编号保持在屏幕正中央','编号仍贴在原来的面上','编号脱离模型'],
+ ['truck-pan','truck-pan','左侧空间','机位开始水平移动时','原地改变焦距时','近景比远景移动得快','所有物体等量平移','前后物体相对位置改变','前后物体相对位置不变'],
+ ['signaling','signaling','右侧图表','时间从起点向前推进','等到整条曲线绘完才开始','标记沿曲线移动，虚线同步更新','曲线整体向右移动','标记抵达曲线右端','标记始终停在原点']
+ ]
+ if(root){
+  const $=s=>root.querySelector(s)
+  let n=0
+  const stages=['触发条件','变化过程','结束状态']
+  for(const [kind]of tasks){
+   const lab=document.querySelector('#term-cards [data-lab="'+kind+'"]').cloneNode(true)
+   lab.querySelectorAll('.live-label').forEach((el,i)=>el.textContent=i?'对照 B':'对照 A')
+   lab.dataset.start='0'
+   $('.scope').append(lab)
+  }
+  function render(){
+   const [kind,id,title,...pairs]=tasks[n]
+   root.querySelectorAll('[data-lab]').forEach(el=>{
+    el.hidden=el.dataset.lab!==kind
+    el.dispatchEvent(new Event('atlas-pause'))
+    el.querySelector('[data-live=reset]').click()
+   })
+   $('.counter').textContent='观察 '+(n+1)+' / '+tasks.length+'　·　'+title
+   $('.parts').replaceChildren()
+   $('.solution').hidden=true
+   $('[role=status]').textContent=''
+   stages.forEach((stage,i)=>{
+    const group=document.createElement('fieldset')
+    group.innerHTML='<legend>'+stage+'</legend>'
+    const answers=[0,1]
+    if(Math.random()<.5)answers.reverse()
+    for(const a of answers){
+     const opt=document.createElement('label')
+     opt.innerHTML=`<input type="radio" required name="part${i}" value="${a}"> ${pairs[i*2+a]}`
+     group.append(opt)
+    }
+    $('.parts').append(group)
+   })
+   $('form').onchange=()=>{$('.solution').hidden=true;$('[role=status]').textContent=''}
+   $('form').onsubmit=e=>{
+    e.preventDefault()
+    const values=new FormData(e.target)
+    const wrong=stages.filter((_,i)=>values.get('part'+i)!=='0')
+    $('[role=status]').textContent=wrong.length?'再观察'+wrong.join('、')+'。拖动进度条，看看中间和最后一帧。':'三段都吻合。可复制为验收说明。'
+    if(!wrong.length){
+      $('.solution').hidden=false
+      $('.solution p').textContent=title+'：'+[pairs[0],pairs[2],pairs[4]].join('，')+'。'
+      $('.solution a').href='#term-'+id
+    }
+   }
+  }
+  $('.nextcase').onclick=()=>{n=(n+1)%tasks.length;render();$('.counter').focus()}
+  $('.solution a').onclick=()=>document.getElementById('clear-filters').click()
+  render()
+ }
+ document.querySelectorAll('[data-take]').forEach(button=>button.onclick=async()=>{
+  const p=button.parentElement.querySelector('[data-brief]')
+  try{await navigator.clipboard.writeText(p.innerText);button.textContent='已复制'}
+  catch{const range=document.createRange();range.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(range);button.textContent='已选中，请手动复制'}
+ })
+})()
+</script></body>
 </html>

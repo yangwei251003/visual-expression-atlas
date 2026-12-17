@@ -24,3 +24,7 @@
 study-* 和 v2-* 存放页面、卡片、交互与原创资产。notes.json 保存时间码笔记。微片的生成脚本是 v2-video/render_editing.py，重渲另外需要 NumPy 和 FFmpeg。
 
 原创代码和文档采用 [MIT](LICENSE)。第三方作品由原链接访问，权利仍归原作者。
+
+## 描述练习
+
+运行 python build.py 内联练习模块。原片笔记附相关对照和完成标准，盲测复用 6 个可拖动示例。python build.py --preview 仅写入忽略的 v2-main/atlas-v2-preview.html，额外渲染带开发标记的固定缓动卡。
